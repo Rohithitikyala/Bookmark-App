@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+📌 Bookmark App – Next.js + Supabase
+🚀 Project Overview
 
-## Getting Started
+This is a full-stack Bookmark Management application built using Next.js and Supabase.
+The application allows users to securely store, manage, and organize bookmarks in a structured way.
 
-First, run the development server:
+The project demonstrates authentication, database integration, environment configuration, and deployment using modern web technologies.
 
-```bash
+🛠 Tech Stack
+
+Frontend: Next.js (App Router)
+
+Backend / Database: Supabase
+
+Authentication: Supabase Auth
+
+Deployment: Vercel
+
+Language: TypeScript / JavaScript
+
+✨ Features
+
+User authentication (Sign Up / Login)
+
+Secure bookmark storage
+
+Dashboard page
+
+Supabase database integration
+
+Environment variable configuration
+
+Production deployment ready
+
+⚙️ Environment Variables
+
+The following environment variables are required:
+
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+
+These values can be found in:
+
+Supabase Dashboard → Settings → API
+
+🚀 Installation & Setup
+
+Clone the repository
+
+git clone <your-repo-url>
+
+
+Install dependencies
+
+npm install
+
+
+Add environment variables in .env.local
+
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+
+
+Run locally
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🚀 Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The project is deployed on Vercel.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Environment variables were configured inside:
 
-## Learn More
+Vercel → Project Settings → Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+🧠 Challenges Faced & Solutions
+1️⃣ Supabase URL Error During Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Problem:
+While deploying, the build failed with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Error: supabaseUrl is required
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Cause:
+The required environment variables were not properly configured in Vercel.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Solution:
+
+Added:
+
+NEXT_PUBLIC_SUPABASE_URL
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+Ensured variable names exactly matched the code
+
+Redeployed the application
+
+2️⃣ Environment Variable Mismatch
+
+Problem:
+Deployment failed even after adding variables.
+
+Cause:
+Variable names did not match those used inside createClient().
+
+Solution:
+Updated environment variable names to match:
+
+process.env.NEXT_PUBLIC_SUPABASE_URL
+process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+📚 What I Learned
+
+Proper environment variable management in production
+
+Debugging Next.js build errors
+
+Integrating Supabase with Next.js
+
+Deployment best practices
+
+Handling runtime configuration issues
+
+📌 Future Improvements
+
+Add bookmark categories
+
+Add search functionality
+
+Improve UI design
+
+Add user-specific bookmark filtering
+
+👨‍💻 Author
+
+Rohith Itikyala
